@@ -47,3 +47,16 @@ def heun(f, v0, dt, T):
         k2 = f(t[i+1], v_temp)
         v[i+1] = v[i] + 0.5*dt*(k1+k2)
     return t, v
+
+#Do do doc hoi tu
+def rk4(f, v0, dt, T):
+    n, t = _time_grid(dt, T)
+    v = np.empty(n+1)
+    v[0] = v0
+    for i in range(n):
+        k1 = f(t[i], v[i])
+        k2 = f(t[i] + 0.5*dt, v[i] + 0.5*dt*k1)
+        k3 = f(t[i] + 0.5*dt, v[i] + 0.5*dt*k2)
+        k4 = f(t[i] + dt, v[i] + dt*k3)
+        v[i+1] = v[i] + dt*(k1 + 2*k2 + 2*k3 + k4)/(6.0)
+    return t, v
