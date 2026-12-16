@@ -159,6 +159,7 @@ if __name__ == "__main__":
     fig.savefig("figures/convergence.png", dpi=150)
 
     print("\n dt [s]   Explicit Euler   Implicit Euler   Heun")
+    #Dung cau truc for cho mang 2 chieu thi bien duoc mac dinh gan cho hang
     for row in data:
         print(f"{row[0]:5.1f}      {row[1]:10.4e}       {row[2]:10.4e}   {row[3]:10.4e}")
 
@@ -172,9 +173,3 @@ if __name__ == "__main__":
     for dt in [2, 4, 5, 5.5, 5.8, 6, 7]:
         _, v = euler_explicit(f_quad, 0.0, dt, 120)
         print(f"dt = {dt:5.1f} s -> final v = {v[-1]:12.3f} m/s")
-
-
-    
-
-
-
