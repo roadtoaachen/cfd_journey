@@ -3,11 +3,13 @@ from heat1d import (initial, ftcs, exact_sine, diffusion_number, alpha, L, T_amp
 import matplotlib.pyplot as plt
 
 def error_max(L, nx, alpha, dt, t_end, n, initial, T_amp):
+    """Maximum absolute error |T_numerical - T_exact| across the entire rod at the final time."""
     _, T_sim, ndt = ftcs(L, nx, alpha, dt, t_end, initial)
     T_exact = exact_sine(T_amp, L, alpha, nx, ndt)
     return np.max(np.abs(T_sim - T_exact))
 
 def study(nxs, t_end, r):
+    """Refine the grid with fixed r; return an array of rows (dx, dt, n_steps, error)."""
     rows = []
     for nx in nxs:
         dx = L/(nx-1)
@@ -18,6 +20,7 @@ def study(nxs, t_end, r):
     return np.array(rows)
 
 def slope(nxs, t_end, r):
+    """Convergence order: slope of log(err) vs. log(dx)."""
     data = study(nxs, t_end, r)
     errs = data[:, 3]
     p, _ = np.polyfit(np.log(data[:, 0]), np.log(errs), 1)
